@@ -17,6 +17,12 @@ An exploratory injection experiment used one real off-carrier sub-band of the
 Voyager tutorial observation; this is not an independent telescope dataset.
 See [stress validation, results and limits](reports/STRESS_VALIDATION.md).
 
+**External comparison:** Three public Green Bank OFF-source scans from the
+2025 3I/ATLAS campaign were analyzed with bounded, checksum-verified slices.
+A paired synthetic benchmark also compares the prototype with official
+turboSETI 2.3.2 using separate calibration and held-out observations.
+See [external comparison methods, results and limits](reports/EXTERNAL_COMPARISON.md).
+
 ## Run a local simulation
 
 Use Python 3.12 for the exact validated environment:
