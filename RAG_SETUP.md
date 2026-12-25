@@ -1,99 +1,18 @@
-# Research assistant (RAG) - setup
+# Research assistant (RAG): opt-in local mode
 
-Already wired into `src/app_web.py` (registered as a blueprint, loaded
-defensively so the core signal-detection pages keep working even before
-you've installed these extra deps).
+The signal simulator and CLI work without RAG. Hosted RAG is **disabled by default**. It is an experimental evidence aid, not an independently validated scientific reviewer.
 
-## 1. Install dependencies
-```
-pip install -r requirements.txt
-```
+1. Install optional dependencies (`pip install -r requirements.txt`).
+2. Add your own authorized research PDFs/DOCX/Markdown/text or JSON run records to `src/data/docs/` and `src/data/logs/`. Do not index credentials or private material. Each indexed file receives a SHA-256, relative source name, chunk number, and PDF page (where available). Symlinks outside the source directories are excluded; files above 10 MiB, PDFs over 200 pages, and indexes beyond 10,000 chunks are not supported. Image captions are disabled unless `RAG_ENABLE_IMAGE_CAPTIONS=true` is explicitly set; captions are paid AI interpretations and excluded from evidence-grounded answers. Text extraction does not guarantee correct OCR, tables, formulas, or units.
+3. Rebuild the schema-v2 index from scratch: `cd src && python -m rag.ingest`. Old indexes are rejected. Re-run whenever records change. Index files are local and gitignored; don't commit private documents or derived vectors. Keep old logs separate so you know which run is current.
+4. Set server-side environment variables `ANTHROPIC_API_KEY` (provider key), `RAG_CHAT_ENABLED=true`, and `RAG_CHAT_TOKEN` (independent operator bearer token, 32–128 characters, e.g. generate with `python -c 'import secrets; print(secrets.token_urlsafe(32))'` and store securely). Never use or expose the API key as a browser token. Start `python app_web.py` inside `src`. Open the local browser widget and enter the operator token; it stays in page memory only. Do not paste API keys into chat or commit them.
 
-## 2. Add content to index
-- Put research papers / tutorials in `src/data/docs/` - PDF, Word
-  (`.docx`), Markdown, or plain text. e.g. Breakthrough Listen docs,
-  turbo_seti / blimpy references, any SETI papers you're citing.
-- The local CLI now saves structured run JSON automatically in `src/data/logs/`. Rebuild the index after new runs. You can also put this project's own outputs in `src/data/logs/` - `.txt`/`.json`/`.md`
-  notes, **or drop a `waterfall.png` / spectrogram image in directly**.
-  Images are captioned by Claude vision at ingest time (see step 3 first -
-  it needs the API key), so a plot becomes a normal searchable chunk
-  without you writing a text summary by hand.
+The endpoint requires a valid token; rejects oversized/non-JSON/invalid requests; allows up to 6 requests/minute and one active chat per process. This is a local guard only. For hosted multi-instance use, install a durable shared limiter and authentication, HTTPS, trusted secret storage, usage alerts/account spending controls, and private access to indexed data before enabling it. Otherwise leave it disabled. No implicit account-wide rate limit is claimed. One request makes at most one model call with bounded output and no automatic retries. General web search is no longer enabled in this grounded mode.
 
-## 3. Set your API key
-```
-export ANTHROPIC_API_KEY=sk-ant-...
-```
-Needed for both ingest (only if you have image files to caption) and chat.
+## Evidence and limitations
 
-## 4. Build the index
-```
-cd src
-python -m rag.ingest
-```
-This creates `src/rag_index/index.faiss` and `src/rag_index/metadata.json`
-(gitignored - rebuild locally / on deploy, don't commit it).
-Rerun this any time you add new docs, logs, or images.
+Every response attempts retrieval first. Similarity matching is bounded and uses a heuristic cutoff, so relevant sources can be missed. If no evidence passes or a model response is malformed, lacks sources, or fabricates a quote, the answer fails closed. Returned claims show exact source excerpts and metadata for human inspection. Retrieved text is treated as untrusted data, not instructions. Exact quote presence is mechanically checked against the stored index. SHA-256 is recorded at ingestion so the indexed source revision can be verified; it is not rehashed on each request. Neither proves the claim follows scientifically, nor that a cited paper or uploaded record is correct. A generated claim may misinterpret a valid excerpt. No independent RAG accuracy, scientific review, or live image-caption benchmark is claimed. Use measured numbers from JSON and original scientific references; never infer a discovery from this assistant.
 
-## 5. Run it
-```
-cd src
-python app_web.py
-```
-Open http://localhost:5000, click the pulsing dot bottom-right, ask
-something like:
-- "what's a de-doppler drift search" -> should answer from src/data/docs
-- "did my last run detect anything" -> should answer from src/data/logs
-- "is the drift rate in my last run consistent with what the papers expect"
-  -> should search both and compare
+## Offline tests
 
-If you see `[rag] research assistant widget disabled - missing dependency: ...`
-printed on startup, the page still works fine - just install the deps from
-step 1 and restart.
-
-## Optional: general web search
-By default the agent only knows `src/data/docs/` + `src/data/logs/` (plus
-Claude's own general knowledge). To let it *also* search the live web for
-anything outside your index - current events, a paper you haven't added,
-fact verification - turn it on:
-```
-export RAG_ENABLE_WEB_SEARCH=true
-```
-This adds Anthropic's built-in `web_search` tool (`web_search_20250305`) to
-the agent, capped at 3 searches per question (`WEB_SEARCH_MAX_USES` in
-`src/rag/agent.py`). Two things to know:
-- It must be enabled for your account in the Anthropic Console first
-  (Settings -> tool usage), separate from this env var.
-- It's billed per search ($10 / 1,000 searches as of this writing - check
-  the Anthropic pricing page for current rates) on top of normal token
-  costs, so it's off unless you explicitly ask for it.
-
-With it off (the default), the agent stays scoped to your project's own
-docs/logs - which is the stronger, more citable demo for a portfolio piece.
-Web sources it uses show up in the returned `sources` list prefixed `web:`.
-
-## Notes
-- The agent (`src/rag/agent.py`) uses Claude's native tool-calling loop: it
-  decides itself whether to search, how to phrase the query, whether to
-  search docs/logs/both, and whether to reformulate and try again
-  (capped at 4 rounds) before answering or admitting it couldn't find
-  enough information.
-- Swap `EMBED_MODEL_NAME` in `src/rag/ingest.py` for a different
-  sentence-transformers model if you want higher quality at the cost of
-  a larger download.
-- The blueprint lives in `src/rag_api/` rather than a top-level `api/`
-  folder on purpose - this repo's `vercel.json` already pins `app.py` as
-  the one Vercel function, and a top-level `api/` directory is Vercel's
-  default convention for auto-detecting *separate* serverless functions.
-  Naming it `rag_api` keeps `chat.py` a plain module imported into the one
-  existing Flask app instead of risking a second, unwanted function.
-- Deploying to Vercel: you'll need to set `ANTHROPIC_API_KEY` as a Vercel
-  environment variable, and either commit a prebuilt `rag_index/` or run
-  the ingest step as part of your build - Vercel's serverless filesystem
-  is read-only at request time, so `python -m rag.ingest` can't run
-  on-demand there the way it can locally.
-
-## Validation scope
-The signal benchmarks and Voyager reproduction do not validate RAG answers.
-No live LLM or image-caption calls were made during those experiments.
-Use numerical JSON records as the source for measured values; image captions
-are interpretations and may be inaccurate.
+`python -m unittest discover -s tests -p test_rag_safety.py -v` checks mocked provider responses, evidence rejection, authentication, limits, and sanitized failures without paid calls. Flask-dependent checks require Flask installed. The tests do not establish real-world model accuracy or a true distributed spending cap.

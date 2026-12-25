@@ -17,6 +17,20 @@ def validate_power(power):
     return power
 
 
+def normalize_channel_medians(power):
+    """Exploratory persistent-bandpass suppression for moving tracks.
+
+    This can attenuate genuine stationary/slow signals and does not calibrate
+    the score or guarantee RFI rejection. Use a threshold measured for the
+    specific instrument/background, not a universal false-alarm probability.
+    """
+    p = validate_power(power)
+    med = np.median(p, axis=0)
+    if np.any(med <= 0):
+        raise ValueError("Cannot normalize nonpositive channel medians")
+    return p / med
+
+
 def threshold_hits(power, n_sigma=6.0):
     power = validate_power(power)
     threshold = float(power.mean() + n_sigma * power.std())

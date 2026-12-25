@@ -13,18 +13,19 @@ import base64
 from flask import Flask, render_template_string, request
 
 from source import SimulatedSource
-from detector import threshold_hits, dedoppler_search, physical_candidates
+from detector import dedoppler_search, physical_candidates
 from visualizer import plot_waterfall_bytes
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 8192
 
 # Research assistant widget (RAG over data/docs + data/logs) — optional.
 # Imported defensively so the core signal-detection pages still work even
 # before `pip install -r requirements.txt` pulls in the new RAG deps.
 try:
-    from rag_api.chat import chat_bp
+    from rag_api.chat import chat_bp, chat_enabled
     app.register_blueprint(chat_bp)
-    RAG_WIDGET_ENABLED = True
+    RAG_WIDGET_ENABLED = chat_enabled()
 except ImportError as exc:
     print(f"[rag] research assistant widget disabled - missing dependency: {exc}")
     RAG_WIDGET_ENABLED = False
@@ -53,7 +54,7 @@ HOME_PAGE = """
 <body>
   <div>
     <h1>🛰️ Hello Space</h1>
-    <p>A signal-detection pipeline for real and simulated space signals.</p>
+    <p>A signal-detection prototype. The browser demo uses simulated data; real files and experimental SDR capture are available through the local CLI.</p>
     <a class="button" href="/signal">Go to Signal Receiver →</a>
   </div>
   {{ widget_script|safe }}
@@ -90,7 +91,8 @@ SIGNAL_PAGE = """
 </head>
 <body>
   <a class="back" href="/">← Back to Home</a>
-  <h1>📡 Signal Receiver</h1>
+  <h1>📡 Simulated Signal Receiver</h1>
+  <p>This demonstration generates synthetic observations. It does not capture live telescope or hardware data.</p>
   <form method="POST" action="/signal">
     <label>Seed (change this to get a different simulated capture):
       <input type="number" name="seed" value="{{ seed }}">
@@ -99,12 +101,12 @@ SIGNAL_PAGE = """
       <input type="checkbox" name="inject_signal" {% if inject_signal %}checked{% endif %}>
       Inject a signal (uncheck for a noise-only test; false positives are possible)
     </label>
-    <button type="submit">Capture &amp; Detect</button>
+    <button type="submit">Simulate &amp; Detect</button>
   </form>
 
   {% if ran %}
   <div class="results">
-    <p class="stat">Captured {{ n_time }} time steps × {{ n_freq }} freq bins
+    <p class="stat">Simulated {{ n_time }} time steps × {{ n_freq }} freq bins
        ({{ freq_min }}–{{ freq_max }} MHz)</p>
     <h3>{{ n_candidates }} candidate signal(s) found</h3>
     {% for c in candidates %}
@@ -122,7 +124,6 @@ SIGNAL_PAGE = """
 def run_pipeline(seed, inject_signal):
     source = SimulatedSource(seed=seed, inject_signal=inject_signal)
     freqs, times, power = source.capture()
-    threshold_hits(power)  # kept for parity with the CLI pipeline; not shown in the UI
     raw_candidates = dedoppler_search(power, n_sigma=6.0)
 
     candidates = []
@@ -174,4 +175,4 @@ def signal():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=False, port=5000)

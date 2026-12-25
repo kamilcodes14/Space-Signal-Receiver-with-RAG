@@ -11,6 +11,12 @@ This reproduces a known spacecraft signal; it is not a discovery, a blind SETI
 survey, or proof that an arbitrary candidate is astronomical. Hardware capture
 has been unit-tested using a fake device, not validated with a physical dongle.
 
+**Additional stress validation:** 60 calibration and 275 held-out synthetic observations
+with fractional-bin tones, structured interference, gain changes and curved tracks.
+An exploratory injection experiment used one real off-carrier sub-band of the
+Voyager tutorial observation; this is not an independent telescope dataset.
+See [stress validation, results and limits](reports/STRESS_VALIDATION.md).
+
 ## Run a local simulation
 
 Use Python 3.12 for the exact validated environment:
@@ -40,7 +46,7 @@ python src/app_web.py
 ```
 
 Open http://localhost:5000. Use the seed and injection checkbox to run the
-simulation. This view keeps plots in memory; CLI run logs are the persistent
+simulation. This web view explicitly generates simulated data and keeps plots in memory; CLI run logs are the persistent
 input to the optional research assistant. Hosted deployments need their own
 persistent log storage; the browser is not receiving signals from a local dongle.
 
@@ -56,7 +62,8 @@ python scripts/validate_voyager.py --download
 The lock file records the environment used for the committed results (Python
 3.12). `requirements-research.txt` offers broader version ranges, but exact
 reproduction should use the lock file. The optional RAG stack is separate and
-was not part of these experiments.
+was not part of these experiments. See [additional stress validation](reports/STRESS_VALIDATION.md)
+for the separate later experiments.
 
 `--download` retrieves the approximately 48 MiB public Berkeley file and verifies
 its SHA256. The tutorial's HTTP download worked in the validation environment;
@@ -87,6 +94,10 @@ bandpass removal, barycentric corrections, or RFI rejection.
 
 ## Hardware adapter (not field-validated)
 
+Before connecting a receiver, run `python src/app.py --sdr-preflight --required-drift-hz-s 0.4`.
+The CLI rejects capture when an explicitly required drift cannot meet the sampling-geometry
+gate, and records geometry and unverified hardware status otherwise.
+
 Install your device's system drivers and `pyrtlsdr`, then choose a frequency your
 hardware supports and a transmitter known to be active:
 
@@ -113,9 +124,12 @@ cd src
 python -m rag.ingest
 ```
 
-Image captioning and chat require an Anthropic API key. No live LLM/RAG calls were
-made as part of the signal-validation report. Image captions are interpretations,
-not substitutes for the numerical run records.
+Chat is disabled by default and requires an independent operator token plus a server-side
+provider key. It returns evidence-linked claims only after exact-quote checks against the
+stored index; the checks are not scientific entailment verification. Image captioning is
+opt-in and captions are not treated as factual evidence. No live LLM/RAG calls were made
+in the signal-validation reports. For hosted multi-instance use, keep chat disabled until
+a durable shared quota and private authenticated access are configured.
 
 ## Layout
 

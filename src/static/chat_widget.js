@@ -43,7 +43,8 @@
     display: flex; flex-direction: column; gap: 10px; font-size: 13px;
   }
   .sr-msg-user { color: #d7e6ea; }
-  .sr-msg-agent { color: #9fb8bf; }
+  .sr-msg-agent { color: #9fb8bf; white-space: pre-wrap; }
+  .sr-chat-token { margin:8px; padding:8px; background:#161b22; color:#d7e6ea; border:1px solid #1f3a4d; }
   .sr-msg-user .sr-tag { color: #4fd1c5; }
   .sr-msg-agent .sr-tag { color: #6b8e94; }
   .sr-tag { font-size: 10px; display: block; margin-bottom: 2px; opacity: 0.8; }
@@ -76,6 +77,7 @@
   panel.className = "sr-chat-panel";
   panel.innerHTML = `
     <div class="sr-chat-header">signal // research assistant</div>
+    <input class="sr-chat-token" type="password" placeholder="Operator access token" aria-label="Research chat access token" autocomplete="off" />
     <div class="sr-chat-log"></div>
     <div class="sr-chat-input">
       <input type="text" placeholder="ask about a paper or a run..." />
@@ -85,7 +87,8 @@
   document.body.appendChild(panel);
 
   const log = panel.querySelector(".sr-chat-log");
-  const input = panel.querySelector("input");
+  const input = panel.querySelector(".sr-chat-input input");
+  const token = panel.querySelector(".sr-chat-token");
   const sendBtn = panel.querySelector("button");
 
   toggle.addEventListener("click", () => {
@@ -113,7 +116,10 @@
 
   async function send() {
     const message = input.value.trim();
-    if (!message) return;
+    if (!message || sendBtn.disabled) return;
+    if (message.length > 1500) { appendMessage("agent", "Please limit the message to 1500 characters."); return; }
+    if (!token.value) { appendMessage("agent", "Enter the operator access token first."); token.focus(); return; }
+    sendBtn.disabled = true;
     input.value = "";
     appendMessage("user", message);
 
@@ -126,10 +132,11 @@
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token.value },
         body: JSON.stringify({ message }),
       });
       const data = await res.json();
+      if (res.status === 401) token.value = "";
       thinking.remove();
       if (data.error) {
         appendMessage("agent", "error: " + data.error);
@@ -139,6 +146,8 @@
     } catch (err) {
       thinking.remove();
       appendMessage("agent", "connection error - is the server running?");
+    } finally {
+      sendBtn.disabled = false;
     }
   }
 

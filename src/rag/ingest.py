@@ -24,14 +24,12 @@ Produces rag_index/index.faiss + rag_index/metadata.json
 
 import base64
 import json
+import hashlib
 import mimetypes
 import os
 import re
 from pathlib import Path
 
-import faiss
-import numpy as np
-from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "data" / "docs"
@@ -133,42 +131,54 @@ def chunk_text(text: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP):
 
 
 def collect_chunks():
-    """Walk data/docs and data/logs, return list of (text, metadata)."""
+    """Bounded local ingestion with source identity, content hash and page/chunk provenance."""
     records = []
-
-    allowed_ext = {".pdf", ".docx", ".md", ".txt", ".json"} | IMAGE_EXTENSIONS
-
-    for source_dir, source_type in [(DOCS_DIR, "doc"), (LOGS_DIR, "log")]:
+    allowed_ext = {'.pdf', '.docx', '.md', '.txt', '.json'} | IMAGE_EXTENSIONS
+    max_file_bytes, max_chunks = 10 * 1024 * 1024, 10000
+    allow_captions = os.getenv('RAG_ENABLE_IMAGE_CAPTIONS', '').lower() == 'true'
+    for source_dir, source_type in [(DOCS_DIR, 'doc'), (LOGS_DIR, 'log')]:
         if not source_dir.exists():
             continue
-        for path in sorted(source_dir.rglob("*")):
-            if not path.is_file() or path.suffix.lower() not in allowed_ext:
+        for path in sorted(source_dir.rglob('*')):
+            if path.is_symlink() or not path.is_file() or path.suffix.lower() not in allowed_ext:
+                continue
+            if not path.resolve().is_relative_to(source_dir.resolve()):
                 continue
             is_image = path.suffix.lower() in IMAGE_EXTENSIONS
+            if is_image and not allow_captions:
+                continue  # no paid vision calls unless explicitly enabled
             try:
-                raw = load_source(path)
-            except Exception as exc:  # noqa: BLE001 - report and skip bad files
-                print(f"  skip {path.name}: {exc}")
+                if path.stat().st_size > max_file_bytes:
+                    raise ValueError('file exceeds 10 MiB ingestion limit')
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                source = f'{source_type}/{path.relative_to(source_dir).as_posix()}'
+                if path.suffix.lower() == '.pdf':
+                    from pypdf import PdfReader
+                    pages = PdfReader(str(path)).pages
+                    if len(pages) > 200:
+                        raise ValueError('PDF exceeds 200-page ingestion limit')
+                    parts = [(n, page.extract_text() or '') for n, page in enumerate(pages, 1)]
+                else:
+                    parts = [(None, load_source(path))]
+            except Exception as exc:
+                print(f'  skip {path.name}: {type(exc).__name__}')
                 continue
-
-            # Image captions are already a single short chunk - don't
-            # re-split them with the same sliding window as long text.
-            chunks = [raw] if is_image else chunk_text(raw)
-
-            for i, chunk in enumerate(chunks):
-                records.append(
-                    {
-                        "text": chunk,
-                        "source": path.name,
-                        "source_type": source_type,  # "doc" or "log"
-                        "modality": "image" if is_image else "text",
-                        "chunk_index": i,
-                    }
-                )
+            for page, raw in parts:
+                chunks = [raw] if is_image else chunk_text(raw)
+                for i, chunk in enumerate(chunks):
+                    if len(records) >= max_chunks:
+                        raise ValueError('Research index exceeds 10,000 chunks.')
+                    ident = hashlib.sha256(f'{source}\0{digest}\0{page}\0{i}'.encode('utf-8')).hexdigest()
+                    records.append({'id': ident, 'text': chunk, 'source': source, 'source_type': source_type,
+                                    'modality': 'image' if is_image else 'text', 'chunk_index': i,
+                                    'page': page, 'sha256': digest})
     return records
 
 
 def build_index():
+    import faiss
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
     print("Scanning data/docs and data/logs ...")
     records = collect_chunks()
     if not records:
@@ -189,7 +199,7 @@ def build_index():
     INDEX_DIR.mkdir(exist_ok=True)
     faiss.write_index(index, str(INDEX_DIR / "index.faiss"))
     with open(INDEX_DIR / "metadata.json", "w", encoding="utf-8") as f:
-        json.dump({"model": EMBED_MODEL_NAME, "records": records}, f, indent=2)
+        json.dump({"schema_version": 2, "model": EMBED_MODEL_NAME, "records": records}, f, indent=2)
 
     print(f"Saved index with {len(records)} chunks to {INDEX_DIR}/")
 

@@ -1,0 +1,550 @@
+{
+  "scope": "synthetic stress tests, not real-data or hardware validation",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "configuration": {
+    "n_time": 48,
+    "n_freq": 192,
+    "nominal_df_hz": 1,
+    "nominal_dt_s": 1,
+    "calibration_trials_per_background": 30,
+    "heldout_trials_per_group": 25,
+    "calibration_seed_range_starts": [
+      100000,
+      110000
+    ],
+    "heldout_noise_seed_range_starts": [
+      200000,
+      210000
+    ],
+    "heldout_signal_seed_range_start": 300000,
+    "strengths_relative_to_nominal_noise_mean": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "matching": "Strongest line must lie within 2 channels in EVERY row",
+    "threshold_calibration": "Pooled background-observation maxima only, higher empirical 95th percentile, at least 6"
+  },
+  "thresholds": {
+    "raw": 32.971748991306,
+    "median_normalized": 7.154577881325363
+  },
+  "results": {
+    "raw": {
+      "fixed_6": {
+        "threshold": 6.0,
+        "groups": {
+          "curved_1": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 25
+          },
+          "curved_2": {
+            "metric": "strongest_track_recall",
+            "count": 2,
+            "n": 25,
+            "rate": 0.08,
+            "wilson_95": [
+              0.02221993369109193,
+              0.24966512122957818
+            ],
+            "wrong_top": 23
+          },
+          "curved_4": {
+            "metric": "strongest_track_recall",
+            "count": 8,
+            "n": 25,
+            "rate": 0.32,
+            "wilson_95": [
+              0.17204987516891143,
+              0.5159008626542329
+            ],
+            "wrong_top": 17
+          },
+          "noise_structured": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "wilson_95": [
+              0.8668035060468213,
+              1.0
+            ],
+            "wrong_top": null
+          },
+          "noise_white": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": null
+          },
+          "off_grid_1": {
+            "metric": "strongest_track_recall",
+            "count": 4,
+            "n": 25,
+            "rate": 0.16,
+            "wilson_95": [
+              0.06403347608577989,
+              0.34654013980238163
+            ],
+            "wrong_top": 1
+          },
+          "off_grid_2": {
+            "metric": "strongest_track_recall",
+            "count": 24,
+            "n": 25,
+            "rate": 0.96,
+            "wilson_95": [
+              0.8045552759497747,
+              0.9929039496133008
+            ],
+            "wrong_top": 0
+          },
+          "off_grid_4": {
+            "metric": "strongest_track_recall",
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "wilson_95": [
+              0.8668035060468213,
+              1.0
+            ],
+            "wrong_top": 0
+          },
+          "structured_1": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 25
+          },
+          "structured_2": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 25
+          },
+          "structured_4": {
+            "metric": "strongest_track_recall",
+            "count": 5,
+            "n": 25,
+            "rate": 0.2,
+            "wilson_95": [
+              0.08860454100652487,
+              0.3913133553653824
+            ],
+            "wrong_top": 20
+          }
+        }
+      },
+      "calibrated": {
+        "threshold": 32.971748991306,
+        "groups": {
+          "curved_1": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 7
+          },
+          "curved_2": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 5
+          },
+          "curved_4": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 6
+          },
+          "noise_structured": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 8,
+            "n": 25,
+            "rate": 0.32,
+            "wilson_95": [
+              0.17204987516891143,
+              0.5159008626542329
+            ],
+            "wrong_top": null
+          },
+          "noise_white": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": null
+          },
+          "off_grid_1": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 0
+          },
+          "off_grid_2": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 0
+          },
+          "off_grid_4": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 0
+          },
+          "structured_1": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 1
+          },
+          "structured_2": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 4
+          },
+          "structured_4": {
+            "metric": "strongest_track_recall",
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.13319649395317873
+            ],
+            "wrong_top": 7
+          }
+        }
+      }
+    },
+    "median_normalized": {
+      "fixed_6": {
+        "threshold": 6.0,
+        "groups": {
+          "curved_1": {
+            "metric": "strongest_track_recall",
+            "count": 2,
+            "n": 25,
+            "rate": 0.08,
+            "wilson_95": [
+              0.02221993369109193,
+              0.24966512122957818
+            ],
+            "wrong_top": 9
+          },
+          "curved_2": {
+            "metric": "strongest_track_recall",
+            "count": 14,
+            "n": 25,
+            "rate": 0.56,
+            "wilson_95": [
+              0.37067017019564436,
+              0.7333462505299744
+            ],
+            "wrong_top": 6
+          },
+          "curved_4": {
+            "metric": "strongest_track_recall",
+            "count": 20,
+            "n": 25,
+            "rate": 0.8,
+            "wilson_95": [
+              0.6086866446346177,
+              0.9113954589934752
+            ],
+            "wrong_top": 5
+          },
+          "noise_structured": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 6,
+            "n": 25,
+            "rate": 0.24,
+            "wilson_95": [
+              0.11496157730326725,
+              0.43430059955238565
+            ],
+            "wrong_top": null
+          },
+          "noise_white": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "wilson_95": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "wrong_top": null
+          },
+          "off_grid_1": {
+            "metric": "strongest_track_recall",
+            "count": 3,
+            "n": 25,
+            "rate": 0.12,
+            "wilson_95": [
+              0.04166741357068093,
+              0.2995619218337349
+            ],
+            "wrong_top": 1
+          },
+          "off_grid_2": {
+            "metric": "strongest_track_recall",
+            "count": 23,
+            "n": 25,
+            "rate": 0.92,
+            "wilson_95": [
+              0.7503348787704218,
+              0.977780066308908
+            ],
+            "wrong_top": 0
+          },
+          "off_grid_4": {
+            "metric": "strongest_track_recall",
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "wilson_95": [
+              0.8668035060468213,
+              1.0
+            ],
+            "wrong_top": 0
+          },
+          "structured_1": {
+            "metric": "strongest_track_recall",
+            "count": 3,
+            "n": 25,
+            "rate": 0.12,
+            "wilson_95": [
+              0.04166741357068093,
+              0.2995619218337349
+            ],
+            "wrong_top": 4
+          },
+          "structured_2": {
+            "metric": "strongest_track_recall",
+            "count": 23,
+            "n": 25,
+            "rate": 0.92,
+            "wilson_95": [
+              0.7503348787704218,
+              0.977780066308908
+            ],
+            "wrong_top": 0
+          },
+          "structured_4": {
+            "metric": "strongest_track_recall",
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "wilson_95": [
+              0.8668035060468213,
+              1.0
+            ],
+            "wrong_top": 0
+          }
+        }
+      },
+      "calibrated": {
+        "threshold": 7.154577881325363,
+        "groups": {
+          "curved_1": {
+            "metric": "strongest_track_recall",
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "wilson_95": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "wrong_top": 4
+          },
+          "curved_2": {
+            "metric": "strongest_track_recall",
+            "count": 14,
+            "n": 25,
+            "rate": 0.56,
+            "wilson_95": [
+              0.37067017019564436,
+              0.7333462505299744
+            ],
+            "wrong_top": 3
+          },
+          "curved_4": {
+            "metric": "strongest_track_recall",
+            "count": 20,
+            "n": 25,
+            "rate": 0.8,
+            "wilson_95": [
+              0.6086866446346177,
+              0.9113954589934752
+            ],
+            "wrong_top": 5
+          },
+          "noise_structured": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 3,
+            "n": 25,
+            "rate": 0.12,
+            "wilson_95": [
+              0.04166741357068093,
+              0.2995619218337349
+            ],
+            "wrong_top": null
+          },
+          "noise_white": {
+            "metric": "noise_observation_candidate_rate",
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "wilson_95": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "wrong_top": null
+          },
+          "off_grid_1": {
+            "metric": "strongest_track_recall",
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "wilson_95": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "wrong_top": 1
+          },
+          "off_grid_2": {
+            "metric": "strongest_track_recall",
+            "count": 15,
+            "n": 25,
+            "rate": 0.6,
+            "wilson_95": [
+              0.40739127785127344,
+              0.7659694233580909
+            ],
+            "wrong_top": 0
+          },
+          "off_grid_4": {
+            "metric": "strongest_track_recall",
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "wilson_95": [
+              0.8668035060468213,
+              1.0
+            ],
+            "wrong_top": 0
+          },
+          "structured_1": {
+            "metric": "strongest_track_recall",
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "wilson_95": [
+              0.007096050386699165,
+              0.19544472405022525
+            ],
+            "wrong_top": 2
+          },
+          "structured_2": {
+            "metric": "strongest_track_recall",
+            "count": 20,
+            "n": 25,
+            "rate": 0.8,
+            "wilson_95": [
+              0.6086866446346177,
+              0.9113954589934752
+            ],
+            "wrong_top": 0
+          },
+          "structured_4": {
+            "metric": "strongest_track_recall",
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "wilson_95": [
+              0.8668035060468213,
+              1.0
+            ],
+            "wrong_top": 0
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Artificial complex Gaussian bins with rectangular-window DFT tones; no actual telescope/SDR data.",
+    "Interference is a simplified synthetic model, not a claim of instrument-realistic RFI.",
+    "Median normalization targets MOVING lines; it can attenuate stationary/slow tones.",
+    "Calibration target and Wilson intervals are conditional on these scenarios, not physical false-alarm probabilities.",
+    "Curved tracks intentionally mismatch the linear detector; low recall is a limitation, not a failure of reproducibility."
+  ]
+}
