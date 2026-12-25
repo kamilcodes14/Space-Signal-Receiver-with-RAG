@@ -7,10 +7,10 @@ injected narrowband signals relative to a stationary-frequency baseline?
 Can the same unit-aware pipeline recover the known Voyager 1 carrier in the
 public Berkeley Green Bank Telescope tutorial dataset?
 
-This report records executed computational experiments. It is a small engineering
-validation and tutorial reproduction, not a peer-reviewed study, new discovery,
-or proof of research independence. Implementation, tests, and analysis were
-prepared with AI assistance for review by the project owner.
+This report documents computational experiments evaluating the signal pipeline
+on synthetic observations and reproducing a known carrier in public telescope
+data. The results quantify performance under the stated test conditions; they do
+not establish general detection performance or a new astronomical discovery.
 
 ## Corrections from the original version
 
@@ -139,6 +139,10 @@ The generic CLI record is retained in [run.json](voyager/run.json).
 
 ## Verification and reproduction
 
+AI-assisted development and validation included implementation, experiment
+execution, and analysis. The scripts, data provenance, and recorded outputs
+are provided to support independent reproduction and review.
+
 Run in a clean Python 3.12 virtual environment:
 
 ```bash
@@ -173,5 +177,5 @@ required for the offline unit tests.
    spectral leakage; predefine thresholds and score the test set once.
 3. Compare with an established dedoppler implementation at matched false-alarm
    rates, then investigate disagreements rather than just matching one example.
-4. Reproduce these results personally and explain the signal model, baseline,
-   failures, and limitations before presenting this as research experience.
+4. Reproduce the results in an independent environment and review the signal
+   model, baseline, failure cases, and limitations.

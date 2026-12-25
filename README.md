@@ -151,6 +151,6 @@ a durable shared quota and private authenticated access are configured.
 
 The real-data example follows the [UC Berkeley SETI blimpy Voyager tutorial](https://github.com/UCBerkeleySETI/blimpy/blob/master/examples/voyager.ipynb).
 The detector here is a small nearest-bin brute-force implementation, not an
-implementation or performance equivalent of `turboSETI`. This validation update
-was developed with AI assistance; reviewing the code and reproducing the results
-is necessary before representing it as independently performed research.
+implementation or performance equivalent of `turboSETI`. The [validation report](reports/VALIDATION.md)
+documents the methods, reproducibility instructions, and AI-assisted development
+and validation.
