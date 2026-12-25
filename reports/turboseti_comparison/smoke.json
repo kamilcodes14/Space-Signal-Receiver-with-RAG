@@ -1,0 +1,76 @@
+[
+  {
+    "seed": 501010,
+    "group": "signed_smoke",
+    "strength": 20.0,
+    "float32_power_sha256": "12de1fb811f81abb6e9b130870d8feef671049c5606c156360ab4b4b06f6769e",
+    "truth_endpoints_bins": [
+      209.4848922088589,
+      193.4848922088589
+    ],
+    "ssph_raw": {
+      "candidate": {
+        "start": 209.0,
+        "drift": -0.23809523809523808,
+        "score": 88.57873183289
+      },
+      "score": 88.57873183289,
+      "matches": true
+    },
+    "ssph_median": {
+      "candidate": {
+        "start": 209.0,
+        "drift": -0.23809523809523808,
+        "score": 83.61659950923786
+      },
+      "score": 83.61659950923786,
+      "matches": true
+    },
+    "turboseti": {
+      "candidate": {
+        "start": 209.00000004075991,
+        "drift": -0.238095,
+        "score": 152.599014
+      },
+      "score": 152.599014,
+      "matches": true
+    }
+  },
+  {
+    "seed": 501011,
+    "group": "signed_smoke",
+    "strength": 20.0,
+    "float32_power_sha256": "6818bcea8e77d05b5ca4bbde14bbd2d7bc3329bf3b1e3efe9d0d83cc99aee67f",
+    "truth_endpoints_bins": [
+      295.7071766275589,
+      311.7071766275589
+    ],
+    "ssph_raw": {
+      "candidate": {
+        "start": 296.0,
+        "drift": 0.25396825396825395,
+        "score": 84.89836186115785
+      },
+      "score": 84.89836186115785,
+      "matches": true
+    },
+    "ssph_median": {
+      "candidate": {
+        "start": 296.0,
+        "drift": 0.25396825396825395,
+        "score": 68.89921232080748
+      },
+      "score": 68.89921232080748,
+      "matches": true
+    },
+    "turboseti": {
+      "candidate": {
+        "start": 295.99999993479287,
+        "drift": 0.238095,
+        "score": 139.816956
+      },
+      "score": 139.816956,
+      "matches": true
+    }
+  }
+]

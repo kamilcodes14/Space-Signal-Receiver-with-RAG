@@ -1,0 +1,597 @@
+{
+  "scope": "Paired synthetic engineering comparison; no astronomical discovery or physical false alarm claim.",
+  "versions": {
+    "turbo-seti": "2.3.2",
+    "numpy": "2.3.5",
+    "h5py": "3.16.0",
+    "blimpy": "2.1.4",
+    "numba": "0.68.1"
+  },
+  "python": "3.12.16",
+  "config": {
+    "nt": 64,
+    "nf": 512,
+    "df_hz": 1,
+    "dt_s": 1,
+    "max_drift_hz_s": 0.5079365079365079,
+    "nonzero_signed_grid": true,
+    "blank_dc": false,
+    "target_calibration": "Pooled background maxima empirical 95th percentile; strict >; disjoint test seeds",
+    "cal_per_bg": 30,
+    "test_per_group": 20,
+    "match": "All rows within 2 channels of injected linear path using reported start frequency/drift"
+  },
+  "thresholds": {
+    "ssph_raw": 24.858045187603096,
+    "ssph_median": 6.571926454186718,
+    "turboseti": 26.766333
+  },
+  "results": {
+    "ssph_raw": {
+      "noise_structured": {
+        "metric": "background_candidate_rate",
+        "count": 4,
+        "n": 20,
+        "rate": 0.2,
+        "wilson95": [
+          0.0806563532712,
+          0.41602172202575993
+        ],
+        "wrong_accepted_top": null
+      },
+      "noise_white": {
+        "metric": "background_candidate_rate",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": null
+      },
+      "structured_1": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 5
+      },
+      "structured_2": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 5
+      },
+      "structured_4": {
+        "metric": "strongest_track_recall",
+        "count": 2,
+        "n": 20,
+        "rate": 0.1,
+        "wilson95": [
+          0.027865893984153206,
+          0.30103820641179335
+        ],
+        "wrong_accepted_top": 6
+      },
+      "white_1": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 0
+      },
+      "white_2": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 0
+      },
+      "white_4": {
+        "metric": "strongest_track_recall",
+        "count": 1,
+        "n": 20,
+        "rate": 0.05,
+        "wilson95": [
+          0.008881219432873136,
+          0.23613589351256675
+        ],
+        "wrong_accepted_top": 0
+      }
+    },
+    "ssph_median": {
+      "noise_structured": {
+        "metric": "background_candidate_rate",
+        "count": 3,
+        "n": 20,
+        "rate": 0.15,
+        "wilson95": [
+          0.05236779195949584,
+          0.36042329588695743
+        ],
+        "wrong_accepted_top": null
+      },
+      "noise_white": {
+        "metric": "background_candidate_rate",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": null
+      },
+      "structured_1": {
+        "metric": "strongest_track_recall",
+        "count": 2,
+        "n": 20,
+        "rate": 0.1,
+        "wilson95": [
+          0.027865893984153206,
+          0.30103820641179335
+        ],
+        "wrong_accepted_top": 3
+      },
+      "structured_2": {
+        "metric": "strongest_track_recall",
+        "count": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson95": [
+          0.8388698745050667,
+          1.0
+        ],
+        "wrong_accepted_top": 0
+      },
+      "structured_4": {
+        "metric": "strongest_track_recall",
+        "count": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson95": [
+          0.8388698745050667,
+          1.0
+        ],
+        "wrong_accepted_top": 0
+      },
+      "white_1": {
+        "metric": "strongest_track_recall",
+        "count": 3,
+        "n": 20,
+        "rate": 0.15,
+        "wilson95": [
+          0.05236779195949584,
+          0.36042329588695743
+        ],
+        "wrong_accepted_top": 1
+      },
+      "white_2": {
+        "metric": "strongest_track_recall",
+        "count": 18,
+        "n": 20,
+        "rate": 0.9,
+        "wilson95": [
+          0.6989617935882066,
+          0.9721341060158468
+        ],
+        "wrong_accepted_top": 0
+      },
+      "white_4": {
+        "metric": "strongest_track_recall",
+        "count": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson95": [
+          0.8388698745050667,
+          1.0
+        ],
+        "wrong_accepted_top": 0
+      }
+    },
+    "turboseti": {
+      "noise_structured": {
+        "metric": "background_candidate_rate",
+        "count": 5,
+        "n": 20,
+        "rate": 0.25,
+        "wilson95": [
+          0.11186005278940309,
+          0.4687050099580636
+        ],
+        "wrong_accepted_top": null
+      },
+      "noise_white": {
+        "metric": "background_candidate_rate",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": null
+      },
+      "structured_1": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 7
+      },
+      "structured_2": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 5
+      },
+      "structured_4": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 5
+      },
+      "white_1": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 0
+      },
+      "white_2": {
+        "metric": "strongest_track_recall",
+        "count": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16113012549493322
+        ],
+        "wrong_accepted_top": 0
+      },
+      "white_4": {
+        "metric": "strongest_track_recall",
+        "count": 3,
+        "n": 20,
+        "rate": 0.15,
+        "wilson95": [
+          0.05236779195949584,
+          0.36042329588695743
+        ],
+        "wrong_accepted_top": 0
+      }
+    }
+  },
+  "limitations": [
+    "The score definitions differ; raw threshold magnitudes are not comparable.",
+    "The heldout achieved background candidate rates may differ; do not claim matched false-alarm performance if they differ.",
+    "Synthetic interference conditions are simplified and not real survey data.",
+    "Only strongest candidate is scored; search suppression, channelization and preprocessing differ between tools.",
+    "A candidate in structured interference is a background candidate, not a labeled instrument false positive."
+  ],
+  "background_specific": {
+    "thresholds": {
+      "ssph_raw": {
+        "white": 5.662644326843544,
+        "structured": 27.5043225974434
+      },
+      "ssph_median": {
+        "white": 6.5605434558445035,
+        "structured": 6.571926454186718
+      },
+      "turboseti": {
+        "white": 7.378775,
+        "structured": 29.515423
+      }
+    },
+    "results": {
+      "ssph_raw": {
+        "noise_white": {
+          "metric": "background_candidate_rate",
+          "count": 1,
+          "n": 20,
+          "rate": 0.05,
+          "wilson95": [
+            0.008881219432873136,
+            0.23613589351256675
+          ],
+          "wrong_accepted_top": null
+        },
+        "white_1": {
+          "metric": "strongest_track_recall",
+          "count": 14,
+          "n": 20,
+          "rate": 0.7,
+          "wilson95": [
+            0.4810232237710206,
+            0.854524726031006
+          ],
+          "wrong_accepted_top": 0
+        },
+        "white_2": {
+          "metric": "strongest_track_recall",
+          "count": 20,
+          "n": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "wrong_accepted_top": 0
+        },
+        "white_4": {
+          "metric": "strongest_track_recall",
+          "count": 20,
+          "n": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "wrong_accepted_top": 0
+        },
+        "noise_structured": {
+          "metric": "background_candidate_rate",
+          "count": 2,
+          "n": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ],
+          "wrong_accepted_top": null
+        },
+        "structured_1": {
+          "metric": "strongest_track_recall",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": 3
+        },
+        "structured_2": {
+          "metric": "strongest_track_recall",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": 1
+        },
+        "structured_4": {
+          "metric": "strongest_track_recall",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": 3
+        }
+      },
+      "ssph_median": {
+        "noise_white": {
+          "metric": "background_candidate_rate",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": null
+        },
+        "white_1": {
+          "metric": "strongest_track_recall",
+          "count": 3,
+          "n": 20,
+          "rate": 0.15,
+          "wilson95": [
+            0.05236779195949584,
+            0.36042329588695743
+          ],
+          "wrong_accepted_top": 1
+        },
+        "white_2": {
+          "metric": "strongest_track_recall",
+          "count": 18,
+          "n": 20,
+          "rate": 0.9,
+          "wilson95": [
+            0.6989617935882066,
+            0.9721341060158468
+          ],
+          "wrong_accepted_top": 0
+        },
+        "white_4": {
+          "metric": "strongest_track_recall",
+          "count": 20,
+          "n": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "wrong_accepted_top": 0
+        },
+        "noise_structured": {
+          "metric": "background_candidate_rate",
+          "count": 3,
+          "n": 20,
+          "rate": 0.15,
+          "wilson95": [
+            0.05236779195949584,
+            0.36042329588695743
+          ],
+          "wrong_accepted_top": null
+        },
+        "structured_1": {
+          "metric": "strongest_track_recall",
+          "count": 2,
+          "n": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ],
+          "wrong_accepted_top": 3
+        },
+        "structured_2": {
+          "metric": "strongest_track_recall",
+          "count": 20,
+          "n": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "wrong_accepted_top": 0
+        },
+        "structured_4": {
+          "metric": "strongest_track_recall",
+          "count": 20,
+          "n": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "wrong_accepted_top": 0
+        }
+      },
+      "turboseti": {
+        "noise_white": {
+          "metric": "background_candidate_rate",
+          "count": 2,
+          "n": 20,
+          "rate": 0.1,
+          "wilson95": [
+            0.027865893984153206,
+            0.30103820641179335
+          ],
+          "wrong_accepted_top": null
+        },
+        "white_1": {
+          "metric": "strongest_track_recall",
+          "count": 8,
+          "n": 20,
+          "rate": 0.4,
+          "wilson95": [
+            0.21880396741419272,
+            0.613422057684794
+          ],
+          "wrong_accepted_top": 1
+        },
+        "white_2": {
+          "metric": "strongest_track_recall",
+          "count": 19,
+          "n": 20,
+          "rate": 0.95,
+          "wilson95": [
+            0.7638641064874331,
+            0.9911187805671268
+          ],
+          "wrong_accepted_top": 0
+        },
+        "white_4": {
+          "metric": "strongest_track_recall",
+          "count": 20,
+          "n": 20,
+          "rate": 1.0,
+          "wilson95": [
+            0.8388698745050667,
+            1.0
+          ],
+          "wrong_accepted_top": 0
+        },
+        "noise_structured": {
+          "metric": "background_candidate_rate",
+          "count": 4,
+          "n": 20,
+          "rate": 0.2,
+          "wilson95": [
+            0.0806563532712,
+            0.41602172202575993
+          ],
+          "wrong_accepted_top": null
+        },
+        "structured_1": {
+          "metric": "strongest_track_recall",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": 2
+        },
+        "structured_2": {
+          "metric": "strongest_track_recall",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": 3
+        },
+        "structured_4": {
+          "metric": "strongest_track_recall",
+          "count": 0,
+          "n": 20,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.16113012549493322
+          ],
+          "wrong_accepted_top": 3
+        }
+      }
+    },
+    "scope": "Separate calibration distributions for white and structured backgrounds; not a general deployment classifier."
+  }
+}
